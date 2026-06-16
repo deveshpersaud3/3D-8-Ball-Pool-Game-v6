@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Billiards 2.0 — Ultimate Progression Expansion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Rajdhani:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="authScreen" class="screen active">
+    <div class="start-bg"></div>
+    <div class="auth-container glass-panel">
+      <div class="logo-wrap">
+        <div class="ball-8-logo">8</div>
+        <h1 class="game-title">Midnight Billiards</h1>
+        <p class="game-subtitle">2.0 Progression Deluxe</p>
+      </div>
+      
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab-btn active">Sign In</button>
+        <button id="tabRegister" class="auth-tab-btn">Register</button>
+      </div>
+
+      <form id="authForm" autocomplete="on">
+        <div class="input-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="name@luxury.com" autocomplete="email" />
+        </div>
+        <div class="input-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" autocomplete="current-password" />
+          <div id="passwordMeter" class="password-meter-bar"><div class="meter-fill"></div></div>
+          <span id="passwordStrengthText" class="strength-lbl">Strength: None</span>
+        </div>
+        <div class="input-group hidden" id="usernameGroup">
+          <label for="authUsername">Username</label>
+          <input type="text" id="authUsername" placeholder="CueMaster77" autocomplete="username" />
+        </div>
+        <div class="auth-options">
+          <label class="remember-me">
+            <input type="checkbox" id="authRemember" checked />
+            <span>Remember Me</span>
+          </label>
+          <button type="button" id="btnForgotPassword" class="ghost-link">Forgot Password?</button>
+        </div>
+        <button type="submit" id="btnSubmitAuth" class="btn-primary w-full">Enter Lounge</button>
+      </form>
+      <div class="divider"><span>OR CONTINUE WITH</span></div>
+      <button type="button" id="btnGoogleAuth" class="btn-google w-full">
+        <svg class="google-icon" viewBox="0 0 24 24" width="18" height="18">
+          <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l3.227-3.11C18.281 1.045 15.42 0 12.24 0 5.58 0 0 5.37 0 12s5.58 12 12.24 12c6.96 0 11.57-4.83 11.57-11.74 0-.79-.085-1.39-.195-1.975H12.24z"/>
+        </svg>
+        Sign In with Google
+      </button>
+    </div>
+  </div>
+
+  <div id="startScreen" class="screen">
+    <div class="start-bg"></div>
+    
+    <header class="lobby-header glass-panel">
+      <div class="user-summary" id="triggerProfile">
+        <div class="avatar-frame small-frame">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23c9a84c'/><text x='50' y='65' font-family='sans-serif' font-size='40' fill='black' text-anchor='middle'>👑</text></svg>" id="lobbyAvatar" class="avatar-img" alt="Avatar"/>
+        </div>
+        <div class="user-meta">
+          <div class="name-badge">
+            <span id="lobbyUsername">Player</span>
+            <span class="title-lbl" id="lobbyTitle">Rookie</span>
+          </div>
+          <div class="xp-progress-wrap">
+            <span class="lvl-tag">LVL <span id="lobbyLevel">1</span></span>
+            <div class="xp-bar-container"><div class="xp-fill" id="lobbyXpBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="currency-counter">
+        <div class="coin-pill">
+          <span class="coin-icon">🪙</span>
+          <span id="lobbyCoins">1,000</span>
+        </div>
+        <button id="btnSignOut" class="btn-icon-exit" title="Sign Out">✕</button>
+      </div>
+    </header>
+
+    <div class="start-content">
+      <div class="logo-wrap">
+        <h1 class="game-title">Midnight Billiards</h1>
+        <p class="game-subtitle">Premium Progression Hub</p>
+      </div>
+
+      <div class="lobby-nav-tabs">
+        <button class="lobby-tab-btn active" data-target="gameplaySection">Play Lounge</button>
+        <button class="lobby-tab-btn" data-target="shopSection">E-Shop</button>
+        <button class="lobby-tab-btn" data-target="customizationSection">Locker Room</button>
+        <button class="lobby-tab-btn" data-target="achievementsSection">Milestones</button>
+      </div>
+
+      <div id="gameplaySection" class="lobby-section active-section">
+        <div class="mode-selector">
+          <div class="mode-label">Select Game Variant</div>
+          <div class="mode-grid" id="modeGrid">
+            <button class="mode-btn active" data-mode="eightball"><span class="mode-icon">8</span><span class="mode-name">8-Ball</span></button>
+            <button class="mode-btn" data-mode="nineball"><span class="mode-icon">9</span><span class="mode-name">9-Ball</span></button>
+            <button class="mode-btn" data-mode="tenball"><span class="mode-icon">10</span><span class="mode-name">10-Ball</span></button>
+            <button class="mode-btn" data-mode="sevenball"><span class="mode-icon">7</span><span class="mode-name">7-Ball</span></button>
+            <button class="mode-btn" data-mode="blackball"><span class="mode-icon">●</span><span class="mode-name">Blackball</span></button>
+            <button class="mode-btn" data-mode="straightpool"><span class="mode-icon">15</span><span class="mode-name">Straight</span></button>
+            <button class="mode-btn" data-mode="onepocket"><span class="mode-icon">◎</span><span class="mode-name">One Pocket</span></button>
+            <button class="mode-btn" data-mode="bankpool"><span class="mode-icon">↗</span><span class="mode-name">Bank Pool</span></button>
+            <button class="mode-btn" data-mode="snooker"><span class="mode-icon">S</span><span class="mode-name">Snooker</span></button>
+          </div>
+        </div>
+        <div class="lobby-row">
+          <div class="lobby-panel glass-panel config-panel">
+            <div class="panel-header">Opponent Settings</div>
+            <div class="config-row">
+              <button class="cfg-btn active" id="btnModeAI" data-gmode="ai">🤖 Play VS Computer</button>
+              <button class="cfg-btn" id="btnMode2P" data-gmode="2player">👥 Local Pass &amp; Play</button>
+            </div>
+            <div id="aiDifficultyWrap">
+              <div class="panel-sub-label">Neural AI Engine Difficulty</div>
+              <div class="config-row">
+                <button class="diff-btn" data-diff="easy">Casual</button>
+                <button class="diff-btn active" data-diff="medium">Professional</button>
+                <button class="diff-btn" data-diff="hard">Grandmaster</button>
+              </div>
+            </div>
+            <button class="btn-primary main-start-btn" id="btnStartGame">Launch Cue Match</button>
+          </div>
+          <div class="lobby-panel glass-panel rewards-panel">
+            <div class="panel-header">Daily Bonus Matrix</div>
+            <div class="daily-streak-grid" id="dailyStreakGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="shopSection" class="lobby-section">
+        <div class="shop-filter-bar glass-panel">
+          <button class="shop-cat-btn active" data-cat="cues">Elite Cue Sticks</button>
+          <button class="shop-cat-btn" data-cat="avatars">Luxury Avatars</button>
+          <button class="shop-cat-btn" data-cat="titles">Honorary Titles</button>
+          <input type="text" id="shopSearch" placeholder="Filter items..." class="shop-search-input" />
+        </div>
+        <div class="shop-item-grid" id="shopItemGrid"></div>
+      </div>
+
+      <div id="customizationSection" class="lobby-section">
+        <div class="locker-container glass-panel">
+          <div class="panel-header">Equipped Gear Matrix</div>
+          <div class="locker-grid" id="lockerGrid"></div>
+        </div>
+      </div>
+
+      <div id="achievementsSection" class="lobby-section">
+        <div class="challenges-split">
+          <div class="challenge-box glass-panel">
+            <div class="panel-header">Active Contracts &amp; Challenges</div>
+            <div class="challenge-list" id="challengeList"></div>
+          </div>
+          <div class="achievement-box glass-panel">
+            <div class="panel-header">Unlocked Accolades (<span id="achievementCountLbl">0</span>)</div>
+            <div class="achievement-list" id="achievementList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameScreen" class="screen">
+    <div class="table-backdrop"></div>
+    <div class="game-layout">
+      <div class="game-hud glass-panel">
+        <button class="hud-btn" id="btnBackToMenu">🏳️ Leave Match</button>
+        <div class="player-vs-display">
+          <div class="hud-player-card" id="hudP0">
+            <div class="hud-avatar-wrap"><img id="hudP0Avatar" src="" alt="P0" class="hud-avatar"/></div>
+            <div>
+              <div class="hud-name" id="hudP0Name">Player 1</div>
+              <div class="hud-title" id="hudP0Title">Novice</div>
+              <div class="hud-score" id="scoreP0">0</div>
+            </div>
+            <div class="group-ball-indicator" id="groupP0"></div>
+          </div>
+          <div class="hud-versus-node">
+            <span id="matchTypeDisplay">8-BALL</span>
+            <div class="vs-badge">VS</div>
+            <div id="turnTimerDisplay" class="turn-timer">30s</div>
+          </div>
+          <div class="hud-player-card inverted" id="hudP1">
+            <div class="group-ball-indicator" id="groupP1"></div>
+            <div class="text-right">
+              <div class="hud-name" id="hudP1Name">Computer Engine</div>
+              <div class="hud-title" id="hudP1Title">System AI</div>
+              <div class="hud-score" id="scoreP1">0</div>
+            </div>
+            <div class="hud-avatar-wrap"><img id="hudP1Avatar" src="" alt="P1" class="hud-avatar"/></div>
+          </div>
+        </div>
+        <div class="hud-controls">
+          <button class="hud-btn-circle" id="btnSoundGame" title="Toggle Sound">🔊</button>
+          <button class="hud-btn-circle" id="btnViewRulesMatch" title="View Match Parameters">ℹ️</button>
+        </div>
+      </div>
+
+      <div id="matchNotificationBanner" class="match-notif-banner"></div>
+
+      <div class="canvas-container-outer">
+        <canvas id="billiardsCanvas"></canvas>
+      </div>
+
+      <div class="game-footer-tray glass-panel">
+        <div class="tray-tip-column">
+          <span class="tray-lbl">System Readout Matrix</span>
+          <p id="liveMatchStateFeedback">Table is open. Line up your shot.</p>
+        </div>
+        <div class="spin-control-container">
+          <span class="spin-lbl">Cue Tip Point Friction</span>
+          <div class="spin-selector-grid" id="spinSelectorGrid">
+            <div class="spin-dot active" data-sx="0" data-sy="0" style="top:50%; left:50%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal-overlay">
+    <div class="modal-card profile-card glass-panel">
+      <button class="modal-close" id="profileClose">✕</button>
+      <div class="profile-main-header">
+        <div class="avatar-frame large-frame">
+          <img src="" id="profAvatar" alt="Profile Avatar" class="avatar-img"/>
+        </div>
+        <div class="profile-identity">
+          <h2 id="profUsername">Username</h2>
+          <p id="profTitle" class="title-lbl">Title</p>
+          <div class="profile-xp-block">
+            <span>LVL <span id="profLevel">1</span></span>
+            <div class="xp-bar-container"><div class="xp-fill" id="profXpBar"></div></div>
+            <span class="xp-raw-text" id="profXpText">0 / 100 XP</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-stats-grid" id="profileStatsGrid"></div>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="rulesClose" aria-label="Close rules">✕</button>
+      <div class="modal-header">
+        <div class="modal-title-icon" id="modalTitleIcon">8</div>
+        <div>
+          <h2 class="modal-title" id="modalTitle">8-Ball Pool</h2>
+          <p class="modal-sub" id="modalSub">Standard Rules</p>
+        </div>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="rules" role="tab">Rules</button>
+        <button class="tab-btn" data-tab="tips" role="tab">Tips &amp; Strategy</button>
+        <button class="tab-btn" data-tab="fouls" role="tab">Fouls</button>
+      </div>
+      <div class="modal-body scrollable">
+        <div id="tabContentRules" class="tab-panel active"></div>
+        <div id="tabContentTips" class="tab-panel"></div>
+        <div id="tabContentFouls" class="tab-panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="levelUpOverlay" class="modal-overlay animation-triggered-layer">
+    <div class="level-up-card-body">
+      <div class="glow-burst-fx"></div>
+      <h1 class="lvl-title">LEVEL UP</h1>
+      <div class="lvl-circle-display" id="lvlUpCircle">2</div>
+      <p class="lvl-sub">Lounge Rank Enhanced</p>
+      <div class="lvl-rewards-payload" id="lvlUpRewardsContainer"></div>
+      <button class="btn-primary" id="btnCloseLevelUp">Claim Rewards &amp; Resume</button>
+    </div>
+  </div>
+
+  <div id="gameOverModal" class="modal-overlay">
+    <div class="modal-card summary-card text-center">
+      <div class="trophy-rack-animation">🏆</div>
+      <h2 class="modal-title text-gold" id="gameOverTitle">Match Concluded</h2>
+      <p class="modal-sub" id="gameOverSub">Summary Matrix Output</p>
+      
+      <div class="gameover-score" id="gameOverScore"></div>
+      
+      <div class="rewards-earned-grid-panel glass-panel">
+        <h3>Match Earnings Discovered</h3>
+        <div class="earnings-flex">
+          <div class="earn-node"><span class="earn-icon">🪙</span><span id="earnCoinsLbl">+0</span></div>
+          <div class="earn-node"><span class="earn-icon">📈</span><span id="earnXpLbl">+0</span></div>
+        </div>
+        <div id="earnedUnlocksBlock" class="earned-unlocks-feed"></div>
+      </div>
+
+      <div class="gameover-buttons">
+        <button class="btn-primary" id="btnPlayAgain">Rematch Instantly</button>
+        <button class="btn-primary ghost" id="btnMainMenu">Return to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
